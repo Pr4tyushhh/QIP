@@ -27,11 +27,7 @@ app = FastAPI(
     description="Quantitative Intelligence Platform API",
     version="0.1.0"
 )
-app = FastAPI(
-    title="QIP API",
-    description="Quantitative Intelligence Platform API",
-    version="0.1.0"
-)
+
 
 
 app.add_middleware(
@@ -40,18 +36,12 @@ app.add_middleware(
         "http://localhost:3000",
         "http://127.0.0.1:3000",
     ],
+    allow_origin_regex=r"https://.*\.vercel\.app",
     allow_credentials=True,
     allow_methods=["*"],
     allow_headers=["*"],
 )
 
-app.add_middleware(
-    CORSMiddleware,
-    allow_origins=["http://localhost:3000", "http://127.0.0.1:3000"],
-    allow_credentials=True,
-    allow_methods=["*"],
-    allow_headers=["*"],
-)
 
 
 @app.get("/")

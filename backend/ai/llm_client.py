@@ -60,11 +60,17 @@ def ask_llm(system_prompt, user_prompt):
             timeout=60
         )
 
+    if not response.ok:
+        print(
+            f"[QIP GROQ ERROR] "
+            f"status={response.status_code} "
+            f"body={response.text}"
+        )
         response.raise_for_status()
 
-        result = response.json()
+    result = response.json()
 
-        return result["choices"][0]["message"]["content"]
+    return result["choices"][0]["message"]["content"]
 
 
     # =========================

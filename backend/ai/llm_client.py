@@ -45,9 +45,8 @@ def ask_llm(system_prompt, user_prompt):
             "temperature": 0.1,
             "max_completion_tokens": 1600,
 
-            "response_format": {
-                "type": "json_object"
-            }
+            
+            
         }
 
         response = requests.post(

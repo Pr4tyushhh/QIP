@@ -1,12 +1,30 @@
 "use client";
+
 import { API_URL } from "@/lib/api";
 import { useEffect, useState } from "react";
+
+
+type ResearchSection = {
+  state: string;
+  analysis: string;
+};
+
+
+type ResearchData = {
+  summary: string;
+  trend: ResearchSection;
+  momentum: ResearchSection;
+  risk: ResearchSection;
+  forecast: ResearchSection;
+  plain_english: string;
+  watch_next: string[];
+};
 
 
 type AIResearchData = {
   ticker: string;
   model: string;
-  research: string;
+  research: ResearchData;
   evidence_source: string;
   disclaimer: string;
 };
@@ -44,8 +62,8 @@ export default function AIResearch({
     setLoading(true);
 
     fetch(
-  `${API_URL}/api/stocks/${ticker}/research`
-)
+      `${API_URL}/api/stocks/${ticker}/research`
+    )
       .then((response) => {
         if (!response.ok) {
           throw new Error(
@@ -55,10 +73,12 @@ export default function AIResearch({
 
         return response.json();
       })
+
       .then((result: AIResearchData) => {
         setData(result);
         setLoading(false);
       })
+
       .catch((error) => {
         console.error(
           "AI Research error:",
@@ -68,6 +88,7 @@ export default function AIResearch({
         setError(true);
         setLoading(false);
       });
+
   }, [ticker, open]);
 
 
@@ -112,7 +133,7 @@ export default function AIResearch({
         </div>
 
 
-        {/* AI LOADING SCREEN */}
+        {/* LOADING */}
 
         {loading && (
           <div className="ai-loader-screen">
@@ -151,7 +172,7 @@ export default function AIResearch({
             <div className="ai-loader-content">
 
               <span className="ai-loader-kicker">
-                LOCAL AI RESEARCH
+                QIP RESEARCH ENGINE
               </span>
 
               <h3>
@@ -159,8 +180,8 @@ export default function AIResearch({
               </h3>
 
               <p>
-                QIP&apos;s quantitative evidence is
-                being interpreted by Qwen3 4B.
+                Quantitative evidence is being
+                synthesized into structured research.
               </p>
 
 
@@ -188,18 +209,20 @@ export default function AIResearch({
             </strong>
 
             <p>
-              Make sure Ollama and the QIP backend
-              are running locally.
+              The research service could not complete
+              this request. Try again shortly.
             </p>
 
           </div>
         )}
 
 
-        {/* AI RESULT */}
+        {/* RESULT */}
 
         {!loading && !error && data && (
           <>
+
+            {/* MODEL BAR */}
 
             <div className="ai-model-info">
 
@@ -223,10 +246,102 @@ export default function AIResearch({
             </div>
 
 
-            <div className="ai-research-text">
-              {data.research}
+            {/* SUMMARY */}
+
+            <section className="ai-summary">
+
+              <span className="ai-section-label">
+                OVERALL PICTURE
+              </span>
+
+              <p>
+                {data.research.summary}
+              </p>
+
+            </section>
+
+
+            {/* SIGNAL GRID */}
+
+            <div className="ai-signal-grid">
+
+              <ResearchCard
+                number="01"
+                title="TREND"
+                section={data.research.trend}
+              />
+
+              <ResearchCard
+                number="02"
+                title="MOMENTUM"
+                section={data.research.momentum}
+              />
+
+              <ResearchCard
+                number="03"
+                title="RISK"
+                section={data.research.risk}
+              />
+
+              <ResearchCard
+                number="04"
+                title="FORECAST"
+                section={data.research.forecast}
+              />
+
             </div>
 
+
+            {/* PLAIN ENGLISH */}
+
+            <section className="ai-plain">
+
+              <span className="ai-section-label">
+                PLAIN ENGLISH
+              </span>
+
+              <p>
+                {data.research.plain_english}
+              </p>
+
+            </section>
+
+
+            {/* WATCH NEXT */}
+
+            {data.research.watch_next.length > 0 && (
+              <section className="ai-watch">
+
+                <span className="ai-section-label">
+                  WATCH NEXT
+                </span>
+
+                <div className="ai-watch-list">
+
+                  {data.research.watch_next.map(
+                    (item, index) => (
+                      <div
+                        className="ai-watch-item"
+                        key={`${item}-${index}`}
+                      >
+                        <span>
+                          0{index + 1}
+                        </span>
+
+                        <p>
+                          {item}
+                        </p>
+                      </div>
+                    )
+                  )}
+
+                </div>
+
+              </section>
+            )}
+
+
+            {/* DISCLAIMER */}
 
             <div className="ai-disclaimer">
               {data.disclaimer}
@@ -237,5 +352,44 @@ export default function AIResearch({
 
       </aside>
     </div>
+  );
+}
+
+
+function ResearchCard({
+  number,
+  title,
+  section,
+}: {
+  number: string;
+  title: string;
+  section: ResearchSection;
+}) {
+  return (
+    <section className="ai-signal-card">
+
+      <div className="ai-signal-top">
+
+        <span className="ai-signal-number">
+          {number}
+        </span>
+
+        <span className="ai-signal-state">
+          {section.state}
+        </span>
+
+      </div>
+
+
+      <h3>
+        {title}
+      </h3>
+
+
+      <p>
+        {section.analysis}
+      </p>
+
+    </section>
   );
 }

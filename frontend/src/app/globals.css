@@ -2131,16 +2131,377 @@ input {
   letter-spacing: 0;
 }
 
-.ai-research-text {
-  padding: 35px 30px;
+/* =========================
+   AI RESEARCH RESULTS
+========================= */
 
-  color: #c8d0cb;
+.ai-section-label {
+  display: block;
 
-  white-space: pre-wrap;
+  margin-bottom: 16px;
+
+  color: var(--accent);
+
+  font-family: monospace;
+
+  font-size: 8px;
+
+  letter-spacing: 1.6px;
+}
+
+
+/* =========================
+   OVERALL PICTURE
+========================= */
+
+.ai-summary {
+  padding: 32px 30px;
+
+  border-bottom:
+    1px solid #202724;
+
+  background:
+    linear-gradient(
+      135deg,
+      rgba(157, 255, 176, 0.035),
+      transparent 55%
+    );
+}
+
+.ai-summary p {
+  max-width: 540px;
+
+  margin: 0;
+
+  color: #d7ded9;
+
+  font-size: 14px;
+
+  line-height: 1.8;
+}
+
+
+/* =========================
+   SIGNAL GRID
+========================= */
+
+.ai-signal-grid {
+  display: grid;
+
+  grid-template-columns:
+    repeat(2, 1fr);
+
+  border-bottom:
+    1px solid #202724;
+}
+
+.ai-signal-card {
+  min-height: 210px;
+
+  padding: 26px 28px;
+
+  border-right:
+    1px solid #202724;
+
+  border-bottom:
+    1px solid #202724;
+
+  background:
+    rgba(255, 255, 255, 0.006);
+
+  transition:
+    background 160ms ease;
+}
+
+.ai-signal-card:nth-child(even) {
+  border-right: none;
+}
+
+.ai-signal-card:nth-child(3),
+.ai-signal-card:nth-child(4) {
+  border-bottom: none;
+}
+
+.ai-signal-card:hover {
+  background:
+    rgba(157, 255, 176, 0.025);
+}
+
+
+/* TOP ROW */
+
+.ai-signal-top {
+  display: flex;
+
+  align-items: center;
+  justify-content: space-between;
+
+  gap: 15px;
+
+  margin-bottom: 28px;
+}
+
+.ai-signal-number {
+  color: #46504a;
+
+  font-family: monospace;
+
+  font-size: 8px;
+
+  letter-spacing: 1px;
+}
+
+.ai-signal-state {
+  display: inline-flex;
+
+  align-items: center;
+
+  min-height: 24px;
+
+  padding: 0 8px;
+
+  border:
+    1px solid #31503d;
+
+  color: var(--accent);
+
+  font-family: monospace;
+
+  font-size: 7px;
+
+  letter-spacing: 1px;
+
+  text-transform: uppercase;
+}
+
+
+/* CARD CONTENT */
+
+.ai-signal-card h3 {
+  margin: 0 0 13px;
+
+  color: #eef3f0;
 
   font-size: 13px;
 
-  line-height: 1.85;
+  font-weight: 600;
+
+  letter-spacing: 0.2px;
+}
+
+.ai-signal-card p {
+  margin: 0;
+
+  color: #7d8881;
+
+  font-size: 11px;
+
+  line-height: 1.75;
+}
+
+
+/* =========================
+   PLAIN ENGLISH
+========================= */
+
+.ai-plain {
+  padding: 32px 30px;
+
+  border-bottom:
+    1px solid #202724;
+}
+
+.ai-plain p {
+  margin: 0;
+
+  color: #b5beb8;
+
+  font-size: 13px;
+
+  line-height: 1.8;
+}
+
+
+/* =========================
+   WATCH NEXT
+========================= */
+
+.ai-watch {
+  padding: 32px 30px;
+
+  border-bottom:
+    1px solid #202724;
+}
+
+.ai-watch-list {
+  display: flex;
+
+  flex-direction: column;
+}
+
+.ai-watch-item {
+  display: grid;
+
+  grid-template-columns:
+    34px 1fr;
+
+  align-items: start;
+
+  padding: 14px 0;
+
+  border-bottom:
+    1px solid #171d1a;
+}
+
+.ai-watch-item:last-child {
+  border-bottom: none;
+}
+
+.ai-watch-item > span {
+  padding-top: 2px;
+
+  color: #46514a;
+
+  font-family: monospace;
+
+  font-size: 8px;
+}
+
+.ai-watch-item p {
+  margin: 0;
+
+  color: #9da7a1;
+
+  font-size: 11px;
+
+  line-height: 1.65;
+}
+
+
+/* =========================
+   AI DRAWER SCROLLBAR
+========================= */
+
+.ai-drawer {
+  scrollbar-width: thin;
+
+  scrollbar-color:
+    #344039
+    #090c0b;
+}
+
+.ai-drawer::-webkit-scrollbar {
+  width: 5px;
+}
+
+.ai-drawer::-webkit-scrollbar-track {
+  background: #090c0b;
+}
+
+.ai-drawer::-webkit-scrollbar-thumb {
+  background: #344039;
+}
+
+.ai-drawer::-webkit-scrollbar-thumb:hover {
+  background: #536159;
+}
+
+
+/* =========================
+   RESULT ENTRANCE
+========================= */
+
+.ai-summary,
+.ai-signal-grid,
+.ai-plain,
+.ai-watch,
+.ai-disclaimer {
+  animation:
+    qipResearchReveal
+    280ms ease both;
+}
+
+.ai-signal-grid {
+  animation-delay: 40ms;
+}
+
+.ai-plain {
+  animation-delay: 80ms;
+}
+
+.ai-watch {
+  animation-delay: 120ms;
+}
+
+.ai-disclaimer {
+  animation-delay: 150ms;
+}
+
+@keyframes qipResearchReveal {
+
+  from {
+    opacity: 0;
+
+    transform:
+      translateY(5px);
+  }
+
+  to {
+    opacity: 1;
+
+    transform:
+      translateY(0);
+  }
+
+}
+
+
+/* =========================
+   AI RESULT MOBILE
+========================= */
+
+@media (max-width: 650px) {
+
+  .ai-summary {
+    padding:
+      26px 22px;
+  }
+
+  .ai-summary p {
+    font-size: 13px;
+  }
+
+  .ai-signal-grid {
+    grid-template-columns: 1fr;
+  }
+
+  .ai-signal-card {
+    min-height: auto;
+
+    padding:
+      24px 22px;
+
+    border-right: none;
+
+    border-bottom:
+      1px solid #202724;
+  }
+
+  .ai-signal-card:nth-child(3) {
+    border-bottom:
+      1px solid #202724;
+  }
+
+  .ai-signal-card:nth-child(4) {
+    border-bottom: none;
+  }
+
+  .ai-plain,
+  .ai-watch {
+    padding:
+      26px 22px;
+  }
+
 }
 
 .ai-disclaimer {

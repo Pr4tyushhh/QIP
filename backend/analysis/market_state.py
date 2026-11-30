@@ -1,7 +1,7 @@
-from backend.data.market_data import get_stock_data
-from backend.quant.indicators import calculate_indicators
-from backend.quant.returns import calculate_returns
-from backend.quant.volatility import calculate_volatility
+﻿from data.market_data import get_stock_data
+from quant.indicators import calculate_indicators
+from quant.returns import calculate_returns
+from quant.volatility import calculate_volatility
 
 
 def classify_market_state(data):

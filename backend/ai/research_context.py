@@ -1,15 +1,15 @@
-from backend.analysis.stock_analyzer import analyze_stock
-from backend.analysis.pipeline import prepare_stock_data
-from backend.analysis.market_state import classify_market_state
-from backend.analysis.anomaly_detector import detect_anomalies
+﻿from analysis.stock_analyzer import analyze_stock
+from analysis.pipeline import prepare_stock_data
+from analysis.market_state import classify_market_state
+from analysis.anomaly_detector import detect_anomalies
 
-from backend.forecasting.baseline import (
+from forecasting.baseline import (
     naive_return_forecast,
     naive_price_forecast,
     historical_volatility_forecast,
 )
 
-from backend.forecasting.backtest import (
+from forecasting.backtest import (
     backtest_naive_model,
 )
 

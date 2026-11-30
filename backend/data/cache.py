@@ -1,4 +1,4 @@
-import time
+﻿import time
 
 _cache = {}
 DEFAULT_TTL = 300  # 5 minutes

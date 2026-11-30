@@ -1,8 +1,8 @@
-from backend.data.market_data import get_stock_data
-from backend.quant.returns import calculate_returns
-from backend.quant.volatility import calculate_volatility
-from backend.quant.indicators import calculate_indicators
-from backend.analysis.market_state import classify_market_state
+﻿from data.market_data import get_stock_data
+from quant.returns import calculate_returns
+from quant.volatility import calculate_volatility
+from quant.indicators import calculate_indicators
+from analysis.market_state import classify_market_state
 
 
 INDEXES = {

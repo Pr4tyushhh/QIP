@@ -1,4 +1,4 @@
-from backend.data.market_data import get_stock_data
+﻿from data.market_data import get_stock_data
 
 
 def calculate_indicators(data):

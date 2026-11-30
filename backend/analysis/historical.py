@@ -1,7 +1,7 @@
-from backend.data.market_data import get_stock_data
-from backend.quant.returns import calculate_returns
-from backend.quant.volatility import calculate_volatility
-from backend.quant.indicators import calculate_indicators
+﻿from data.market_data import get_stock_data
+from quant.returns import calculate_returns
+from quant.volatility import calculate_volatility
+from quant.indicators import calculate_indicators
 
 
 def get_historical_analysis(ticker, period="5y"):

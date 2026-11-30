@@ -1,12 +1,12 @@
-from backend.data.market_data import get_stock_data
-from backend.quant.returns import calculate_returns
-from backend.quant.volatility import calculate_volatility
-from backend.quant.risk import (
+﻿from data.market_data import get_stock_data
+from quant.returns import calculate_returns
+from quant.volatility import calculate_volatility
+from quant.risk import (
     calculate_max_drawdown,
     calculate_beta,
     calculate_sharpe,
 )
-from backend.quant.indicators import calculate_indicators
+from quant.indicators import calculate_indicators
 
 
 def analyze_stock(ticker):

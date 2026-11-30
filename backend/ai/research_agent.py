@@ -1,7 +1,7 @@
-import json
+﻿import json
 
-from backend.ai.llm_client import ask_llm
-from backend.ai.research_context import build_research_context
+from ai.llm_client import ask_llm
+from ai.research_context import build_research_context
 
 
 SYSTEM_PROMPT = """

@@ -1,4 +1,4 @@
-import numpy as np
+﻿import numpy as np
 
 
 def calculate_returns(data):
@@ -18,7 +18,7 @@ def calculate_returns(data):
 
 
 if __name__ == "__main__":
-    from backend.data.market_data import get_stock_data
+    from data.market_data import get_stock_data
 
     reliance = get_stock_data("RELIANCE.NS")
     reliance = calculate_returns(reliance)

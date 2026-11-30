@@ -1,7 +1,7 @@
-import numpy as np
+﻿import numpy as np
 
-from backend.data.market_data import get_stock_data
-from backend.quant.returns import calculate_returns
+from data.market_data import get_stock_data
+from quant.returns import calculate_returns
 
 
 def naive_return_forecast(data):
@@ -73,7 +73,7 @@ if __name__ == "__main__":
 
     print(
         "Predicted next-day price:",
-        "₹",
+        "â‚¹",
         round(predicted_price, 2)
     )
 

@@ -1,4 +1,4 @@
-STOCKS = [
+﻿STOCKS = [
     {
         "symbol": "RELIANCE.NS",
         "name": "Reliance Industries",

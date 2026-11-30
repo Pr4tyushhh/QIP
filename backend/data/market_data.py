@@ -1,6 +1,6 @@
-import yfinance as yf
+﻿import yfinance as yf
 
-from backend.data.cache import get_cached, set_cached
+from data.cache import get_cached, set_cached
 
 
 def get_stock_data(ticker, period="5y"):

@@ -1,7 +1,7 @@
-import pandas as pd
+﻿import pandas as pd
 
-from backend.data.market_data import get_stock_data
-from backend.quant.returns import calculate_returns
+from data.market_data import get_stock_data
+from quant.returns import calculate_returns
 
 
 def calculate_relative_performance(data, days):

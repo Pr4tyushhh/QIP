@@ -1,25 +1,25 @@
-
-from.forecasting.baseline import (
+﻿
+from forecasting.baseline import (
     naive_return_forecast,
     naive_price_forecast,
     historical_volatility_forecast,
 )
-from.ai.research_agent import generate_ai_research
-from.forecasting.backtest import backtest_naive_model
-from.data.stock_universe import STOCKS
-from.analysis.pipeline import prepare_stock_data
-from.analysis.anomaly_detector import detect_anomalies
-from.analysis.market_overview import get_market_overview
-from.analysis.market_state import classify_market_state
-from.data.market_data import get_stock_data
-from.quant.returns import calculate_returns
-from.quant.volatility import calculate_volatility
-from.quant.indicators import calculate_indicators
+from ai.research_agent import generate_ai_research
+from forecasting.backtest import backtest_naive_model
+from data.stock_universe import STOCKS
+from analysis.pipeline import prepare_stock_data
+from analysis.anomaly_detector import detect_anomalies
+from analysis.market_overview import get_market_overview
+from analysis.market_state import classify_market_state
+from data.market_data import get_stock_data
+from quant.returns import calculate_returns
+from quant.volatility import calculate_volatility
+from quant.indicators import calculate_indicators
 from fastapi import FastAPI
 from fastapi.middleware.cors import CORSMiddleware
 
-from.analysis.stock_analyzer import analyze_stock
-from.analysis.historical import get_historical_analysis
+from analysis.stock_analyzer import analyze_stock
+from analysis.historical import get_historical_analysis
 
 
 app = FastAPI(

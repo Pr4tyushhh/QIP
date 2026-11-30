@@ -1,5 +1,5 @@
 "use client";
-
+import { API_URL } from "@/lib/api";
 import { useEffect, useState } from "react";
 
 type Stock = {
@@ -22,7 +22,7 @@ export default function StockSearch({
   const [focused, setFocused] = useState(false);
 
   useEffect(() => {
-    fetch("http://127.0.0.1:8000/api/stocks")
+    fetch(`${API_URL}/api/stocks`)
       .then((response) => {
         if (!response.ok) {
           throw new Error("Failed to load stock universe");

@@ -1,5 +1,5 @@
 "use client";
-
+import { API_URL } from "@/lib/api";
 import { useEffect, useMemo, useState } from "react";
 
 import {
@@ -52,7 +52,7 @@ export default function PriceChart({
     setLoading(true);
     
     fetch(
-  `http://127.0.0.1:8000/api/stocks/${ticker}/history`
+  `${API_URL}/api/stocks/${ticker}/history`
 )
       .then((response) => {
         if (!response.ok) {

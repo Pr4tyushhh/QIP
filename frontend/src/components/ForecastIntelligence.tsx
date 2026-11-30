@@ -1,5 +1,5 @@
 "use client";
-
+import { API_URL } from "@/lib/api";
 import { useEffect, useState } from "react";
 
 type ForecastData = {
@@ -42,8 +42,8 @@ export default function ForecastIntelligence({
     setError(false);
 
     fetch(
-      `http://127.0.0.1:8000/api/stocks/${ticker}/forecast`
-    )
+  `${API_URL}/api/stocks/${ticker}/forecast`
+)
       .then((response) => {
         if (!response.ok) {
           throw new Error("Forecast API unavailable");

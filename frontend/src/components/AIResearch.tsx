@@ -1,5 +1,5 @@
 "use client";
-
+import { API_URL } from "@/lib/api";
 import { useEffect, useState } from "react";
 
 
@@ -44,8 +44,8 @@ export default function AIResearch({
     setLoading(true);
 
     fetch(
-      `http://127.0.0.1:8000/api/stocks/${ticker}/research`
-    )
+  `${API_URL}/api/stocks/${ticker}/research`
+)
       .then((response) => {
         if (!response.ok) {
           throw new Error(

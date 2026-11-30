@@ -1,5 +1,5 @@
 "use client";
-
+import { API_URL } from "@/lib/api";
 import { useEffect, useState } from "react";
 
 type StateData = {
@@ -28,7 +28,7 @@ export default function QuantState({
   useEffect(() => {
     setState(null);
     fetch(
-  `http://127.0.0.1:8000/api/stocks/${ticker}/state`
+  `${API_URL}/api/stocks/${ticker}/state`
 )
       .then((response) => response.json())
       .then((data) => setState(data))

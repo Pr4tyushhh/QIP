@@ -1,5 +1,5 @@
 "use client";
-
+import { API_URL } from "@/lib/api";
 import { use, useEffect, useState } from "react";
 
 import PriceChart from "@/components/PriceChart";
@@ -39,8 +39,8 @@ export default function StockAnalysisPage({
     setLoading(true);
 
     fetch(
-      `http://127.0.0.1:8000/api/stocks/${ticker}`
-    )
+  `${API_URL}/api/stocks/${ticker}`
+)
       .then((response) => {
         if (!response.ok) {
           throw new Error("Stock unavailable");

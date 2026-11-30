@@ -1,5 +1,5 @@
 "use client";
-
+import { API_URL } from "@/lib/api";
 import { useEffect, useState } from "react";
 
 import AIResearch from "@/components/AIResearch";
@@ -17,7 +17,7 @@ type StockData = {
   annual_volatility: number;
   max_drawdown: number;
   beta: number;
-  sharpe_ratio: number;
+  sharpe_ratio: number; 
   sma_20: number;
   sma_50: number;
   sma_200: number;
@@ -100,8 +100,8 @@ export default function Home() {
     setStock(null);
 
     fetch(
-      `http://127.0.0.1:8000/api/stocks/${selectedStock.symbol}`
-    )
+  `${API_URL}/api/stocks/${selectedStock.symbol}`
+)
       .then((response) => {
         if (!response.ok) {
           throw new Error(
@@ -130,8 +130,8 @@ export default function Home() {
 
   useEffect(() => {
     fetch(
-      "http://127.0.0.1:8000/api/market/overview"
-    )
+  `${API_URL}/api/market/overview`
+)
       .then((response) => {
         if (!response.ok) {
           throw new Error(

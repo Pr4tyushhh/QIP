@@ -1,5 +1,5 @@
 "use client";
-
+import { API_URL } from "@/lib/api";
 import { useEffect, useState } from "react";
 
 
@@ -39,7 +39,7 @@ export default function AnomalyMonitor({
   useEffect(() => {
     setData(null);
     fetch(
-  `http://127.0.0.1:8000/api/stocks/${ticker}/anomalies`
+  `${API_URL}/api/stocks/${ticker}/anomalies`
 )
       .then((response) => {
         if (!response.ok) {
